@@ -1,0 +1,369 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage[margin=27mm,top=25mm,bottom=26mm]{geometry}
+\usepackage[final]{microtype}
+\usepackage{needspace,xcolor}
+\definecolor{teal}{HTML}{056F70}
+\definecolor{dark}{HTML}{142E43}
+\definecolor{ink}{HTML}{17242F}
+\usepackage{hyperref}
+\hypersetup{pdftitle={Continuum Gibbs states with prescribed growth at infinity},pdfsubject={Classical statistical mechanics, PC-928},colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,bookmarksopen=true,bookmarksdepth=2}
+\setlength\parindent{0pt}
+\setlength\parskip{4pt plus 1pt minus .6pt}
+\setlength\emergencystretch{2em}
+\clubpenalty=10000 \widowpenalty=10000
+\displaywidowpenalty=10000 \predisplaypenalty=7000
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Sph}{\mathbb S^{d-1}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ind}{\mathbf 1}
+\newcommand\Head[1]{\section[#1]{\color{dark}#1}}
+\newcommand\Step[1]{\par\Needspace{4\baselineskip}\smallskip{\sffamily\bfseries\color{teal}#1}\par\nobreak}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+\begin{document}
+\color{ink}
+\pdfbookmark[0]{Overview}{start}
+{\sffamily\bfseries\color{teal}\footnotesize PC-928 \quad / \quad CLASSICAL STATISTICAL MECHANICS\par}
+\vspace{5pt}
+{\fontsize{25}{29}\selectfont\bfseries\color{dark}Continuum Gibbs states with prescribed growth at infinity\par}
+\vspace{4pt}
+
+In each dimension $d\ge 2$ we construct one bounded continuous radial pair potential of finite range. It is stable. At \emph{every} activity and inverse temperature in $(0,\infty)$ it admits mutually singular Gibbs point processes indexed by arbitrary finite positive measures on the unit sphere. These measures describe the directional growth of the particle count. For each finite list of rates satisfying \eqref{rates}, one potential realizes them simultaneously. Even fixing the leading profile can leave a continuum of different states.
+
+This answers the existence question for locally finite configurations with the Gibbs equations as stated in PC-928. The distinction between state spaces matters. The nonzero profiles give exponentially growing, non-tempered states. The construction leaves open coexistence of distinct tempered phases and, in particular, the question of a liquid--vapour transition.
+
+\Head{The model and the result}
+Let $N$ be a locally finite simple counting measure on $\R^d$. For an even pair potential $\phi$ of finite range set $(\phi*N)(x)=\int\phi(x-z)N(\dd z)$. The Gibbs identity used here is the nonreduced Georgii--Nguyen--Zessin (GNZ) identity
+\begin{equation}\label{gnz}
+ \E\!\int F(x,N)N(\dd x)
+ = \lambda\!\int_{\R^d}\E\!\left[e^{-\beta(\phi*N)(x)}
+                      F(x,N+\delta_x)\right]\dd x .
+\end{equation}
+It holds for every nonnegative measurable $F$. The same $\lambda>0$ and $\beta>0$ enter every conditional finite-volume distribution. The model has one species. Its only interaction is the sum of $\phi$ over unordered pairs. Stability means that this sum is bounded below by $-Bn$ for every $n$-point configuration, for a fixed finite $B$.
+
+Fix $k\ge 1$ and real numbers
+\begin{equation}\label{rates}
+ q_1>q_2>\cdots>q_k>q_1/2>0 ,
+\end{equation}
+where for $k=1$ the requirement is just $q_1>0$. Let $\sigma_1,\ldots,\sigma_k$ be arbitrary finite nonnegative Borel measures on $\Sph$, including the zero measure. Define
+\begin{equation}\label{profiles}
+ h_j(x)=\int_{\Sph} e^{q_j u\cdot x}\,\sigma_j(\dd u),
+ \qquad h=\sum_{j=1}^k h_j .
+\end{equation}
+The parameters in \eqref{profiles} can be recovered from a single sample. To specify the observation, fix a smooth radial bump $g\ge 0$ of compact support with $\int g>0$. Set $b_p=\int_{\R^d} g(z)e^{p e_1\cdot z}\dd z$. For a locally finite signed measure $M$, write $M(g_y)=\int g(x-y)M(\dd x)$. With surface area $\dd S$ on the sphere, define the signed measure
+\begin{equation}\label{read}
+ \mathcal A_{p,r}(M)(\dd\theta)=
+ \frac{1}{b_p}\left(\frac{pr}{2\pi}\right)^{(d-1)/2}
+           e^{-pr}M(g_{r\theta})\dd S(\theta).
+\end{equation}
+
+\begin{theorem}\label{main}
+For each $d\ge2$ and list \eqref{rates}, there exists a bounded continuous stable radial potential $\phi$ of compact support, independent of $\lambda,\beta$ and the profile measures, with the following properties. For all $\lambda,\beta>0$ and all choices in \eqref{profiles}, a probability law $\mu$ satisfies \eqref{gnz} and the Dobrushin--Lanford--Ruelle (DLR) equations. It obeys
+\begin{equation}\label{recover}
+ \mathcal A_{q_j,r}\left(N-\sum_{i<j}h_i(x)\dd x\right)
+      \ \longrightarrow\ \sigma_j \qquad (1\le j\le k)
+\end{equation}
+weakly almost surely as $r\to\infty$ through the integers. We can choose $\mu$ invariant under all orthogonal transformations preserving every $\sigma_j$. Alternatively, we can choose an extremal Gibbs law with these limits.
+
+Different lists of measures give mutually singular laws. If $j_0$ is the first index with $\sigma_{j_0}\ne0$, then
+\begin{equation}\label{growth}
+ \lim_{r\to\infty} r^{-1}\log(1+N(B_r(0)))=q_{j_0}
+ \qquad\text{almost surely}.
+\end{equation}
+For the zero list we can choose a translation-invariant law with bounded second moments of unit-cube counts, uniformly in the cube.
+\end{theorem}
+
+The subtraction in \eqref{recover} uses the full densities already recovered. Subtracting only their limiting angular measures would leave finite-radius errors that can exceed the next signal. For PC-928 it suffices to take $k=1$ and two different positive multiples of uniform surface measure. Both laws can be invariant under rotations about the origin.
+
+\Step{Outline}
+We arrange that $\phi*h=0$ and that a small imaginary shift of the Fourier variable preserves a quantitative positivity bound. The shift allows a positive quadratic form with a spatial weight decaying faster than $h$ grows. To obtain a finite-volume approximation we use a continuous exterior density $h$. The finite GNZ identity bounds the weighted quadratic form of $N-h\dd x$. Its square-root scale is small compared with every rate in \eqref{rates}. The exterior density disappears from every bounded conditional distribution as the volume increases.
+
+\Head{A finite-range potential with prescribed zeros}
+Write $\widehat f(\zeta)=\int e^{-i\zeta\cdot x} f(x)\dd x$, also for compactly supported measures. The complex dot product here is bilinear. Let $\langle\xi\rangle=(1+|\xi|^2)^{1/2}$ for real $\xi$. Choose
+\begin{equation}\label{choice}
+ b=\tfrac12(q_1/2+q_k),\qquad a=2b,
+ \qquad q_1<a<2q_k .
+\end{equation}
+We need less than a full strip of positivity. The following construction provides it throughout the strip.
+
+\begin{lemma}\label{kernel}
+There is a real radial $\phi\in C_c(\R^d)$ satisfying
+\begin{align}
+ \widehat\phi(i q_j u)&=0 &&(1\le j\le k,\ u\in\Sph), \label{root}\\
+ \operatorname{Re}\widehat\phi(\xi+i\eta)&\ge c\langle\xi\rangle^{-2d}
+ &&(\xi,\eta\in\R^d,\ |\eta|\le b),\label{strip}
+\end{align}
+with $c>0$. On every fixed imaginary translate its transform is integrable in the real variable.
+\end{lemma}
+\begin{proof}
+Let $B(t)=e^t\ind_{[0,1]}(t)$, $\widetilde B(t)=B(-t)$,
+and $G(z)=\widehat B(z)=(e^{1-iz}-1)/(1-iz)$ with the removable value filled in. For real $t$,
+\[
+ \frac{e-1}{\langle t\rangle}\le |G(t)|
+ \le\frac{e+1}{\langle t\rangle},\qquad
+ \left|\frac{G(t+iy)}{G(t)}-1\right|\le 5|y|
+ \quad (|y|\le 1/100).
+\]
+Indeed, the relative change in the numerator is at most $e|e^y-1|/(e-1)\le 2|y|$. The old denominator divided by the new one differs from $1$ by at most $|y|/(1-|y|)$.
+
+Choose $\ell=(1000d(1+b))^{-1}$. Average the scaled product
+$\ell^{-d}\prod_m (B*\widetilde B)(x_m/\ell)$
+over $O(d)$ with Haar probability. This gives a continuous compactly supported radial function $\psi$ with
+\[
+ P(\zeta)=\widehat\psi(\zeta)
+   =\int_{O(d)}\prod_{m=1}^d
+           G\big(\ell(U\zeta)_m\big)G\big(-\ell(U\zeta)_m\big)\dd U .
+\]
+The real integrand is positive for real frequency. Its lower bound gives
+$P(\xi)\ge (e-1)^{2d}\langle\xi\rangle^{-2d}$.
+For $|\eta|\le b$, each factor changes by at most $5\ell b$ times its real-frequency modulus. The relative error for each product is at most $(1+5\ell b)^{2d}-1\le e^{10d\ell b}-1$.
+Consequently
+\begin{equation}\label{shiftP}
+ |P(\xi+i\eta)-P(\xi)|\le (e^{1/100}-1)P(\xi).
+\end{equation}
+On any fixed imaginary translate, each $G$ is bounded by a constant times $\langle\ell(U\xi)_m\rangle^{-1}$, by its integral formula at bounded argument and its quotient formula elsewhere. The product is integrable, uniformly in $U$ after the change of variables $U\xi$.
+
+Let $\rho_L$ be uniform probability on the sphere of radius $L$. Put
+\[
+ H_L(t)=\int e^{t x_1}\rho_L(\dd x).
+\]
+For $0\le t\le b$ we have $H_L(t)\le e^{Lb}$. Set $\alpha=(1+b/q_k)/2<1$. The area fraction $m_\alpha$ of the cap $x_1\ge L\alpha$ is positive, independent of $L$. Thus $H_L(q_j)\ge m_\alpha e^{L\alpha q_k}$. Choose $L$ so large that
+\[
+ e^{-L(\alpha q_k-b)} / m_\alpha\le (100k)^{-1}.
+\]
+Convolve $\psi$ successively with the signed measures $\delta_0-\rho_L/H_L(q_j)$. This defines our $\phi$, supported in the ball of radius $\sqrt d\,\ell+kL$. Its transform is
+\begin{equation}\label{phi}
+ \widehat\phi(\zeta)=P(\zeta)\prod_{j=1}^k
+                  \left(1-\frac{\widehat\rho_L(\zeta)}{H_L(q_j)}\right).
+\end{equation}
+Rotational symmetry gives \eqref{root}. For $|\eta|\le b$,
+$|\widehat\rho_L(\xi+i\eta)|\le H_L(|\eta|)$.
+Each factor in parentheses differs from $1$ by at most $(100k)^{-1}$.
+Combining this with \eqref{shiftP} bounds
+$|\widehat\phi(\xi+i\eta)-P(\xi)|$ by $(e^{2/100}-1)P(\xi)$. This proves \eqref{strip}. The extra factors are bounded on each fixed translate.
+\end{proof}
+
+There are three immediate consequences. First, Fourier inversion on the real space gives $\phi(0)>0$ and
+\begin{equation}\label{stable}
+ \sum_{i<j}\phi(x_i-x_j)
+ =\frac{1}{2(2\pi)^d}\int\widehat\phi(\xi)
+       \left|\sum_{j=1}^n e^{i\xi\cdot x_j}\right|^2\dd\xi
+       -\frac{n\phi(0)}2 \ \ge -\frac{n\phi(0)}2 .
+\end{equation}
+In fact $\phi$ is superstable. On the real axis $\widehat\phi\ge P/2$, while $\psi\ge0$ and $\psi(0)>0$. Divide space into cubes $Q$ so small that $\psi$ is at least $\psi(0)/2$ on every difference of two points in the same cube. In \eqref{stable} the Fourier integral with its prefactor is then at least $\psi(0)\sum_Q N(Q)^2/8$.
+
+Second, $\phi$ takes negative values since a strictly positive exponential integrates to zero against it in \eqref{root}. Third, by evenness, compact support and \eqref{root},
+\begin{equation}\label{null}
+ \phi*h=0\qquad\text{pointwise on }\R^d .
+\end{equation}
+All factors in \eqref{phi} enter one fixed pair interaction. The auxiliary measures used to define it are absent from the particle system.
+
+\Head{A weighted positive form}
+Use uniform probability $\nu$ on $\Sph$ and a centre $y\in\R^d$. Define
+\begin{equation}\label{weights}
+ v_y(x)=\int_{\Sph}e^{a\theta\cdot(x-y)}\,\nu(\dd\theta),\qquad
+ w_y=v_y^{-1},\qquad L_{\theta,y}(x)=w_y(x)e^{b\theta\cdot(x-y)} .
+\end{equation}
+Fix any $\kappa$ strictly between $q_1$ and $a$. A cap with
+$\theta\cdot(x-y)\ge \kappa |x-y|/a$ has a fixed positive area fraction. Thus $w_y(x)\le C e^{-\kappa|x-y|}$. All these functions are smooth.
+
+For a real compactly supported finite signed measure $Y$ put
+\[
+ \mathcal E_y(Y)=\int w_y(x)(\phi*Y)(x)\,Y(\dd x),\qquad
+ \|Y\|_{-d}^2=(2\pi)^{-d}\int\langle\xi\rangle^{-2d}
+                          |\widehat Y(\xi)|^2\dd\xi.
+\]
+The second expression is the squared Sobolev norm in $H^{-d}(\R^d)$. It is finite for such measures. The first expression weights just one member of the pair. Positivity in this form requires proof.
+
+\begin{lemma}\label{energy}
+For every $\chi\in C_c^\infty(\R^d)$ and $\chi_y(x)=\chi(x-y)$ we have
+\begin{equation}\label{control}
+ \|\chi_y Y\|_{-d}^2
+ \le C_\chi \mathcal E_y(Y),
+ \qquad |Y(\chi_y)|^2\le C'_\chi\mathcal E_y(Y)
+\end{equation}
+uniformly in $y$ and $Y$.
+\end{lemma}
+\begin{proof}
+Symmetry allows us to replace $w_y(x)$ by $(w_y(x)+w_y(z))/2$ in the double integral. Since $v_y w_y=1$, the latter weight is exactly
+\[
+ \int_{\Sph} L_{\theta,y}(x)L_{\theta,y}(z)
+               \cosh\big(b\theta\cdot(x-z)\big)\,\nu(\dd\theta).
+\]
+Indeed the product before angular averaging equals
+$w_y(x)w_y(z)(e^{a\theta\cdot(x-y)}+e^{a\theta\cdot(z-y)})/2$.
+The Fourier transform of $\phi(t)\cosh(b\theta\cdot t)$ at real $\xi$ is
+$\operatorname{Re}\widehat\phi(\xi+i b\theta)$, by evenness and reality. Inversion and Lemma~\ref{kernel} give
+\begin{equation}\label{four}
+ \mathcal E_y(Y)
+ \ge c\int_{\Sph}\|L_{\theta,y}Y\|_{-d}^2\,\nu(\dd\theta).
+\end{equation}
+The functions $\chi_y/L_{\theta,y}$, translated back to a fixed compact set, have uniformly bounded derivatives through order $d$. Multiplication by them is uniformly bounded on $H^d$ by the product rule and hence on $H^{-d}$ by duality. Apply this to $L_{\theta,y}Y$ and integrate in $\theta$. Pairing $L_{\theta,y}Y$ with $\chi_y/L_{\theta,y}$ proves the scalar estimate as well.
+\end{proof}
+
+\Head{The finite-volume estimate}
+Take $\Lambda=B_R(0)$ and write $N_\Lambda=\sum_i\delta_{x_i}$ for the random points in $\Lambda$, extended by zero. Use the finite-volume distribution with $n$-point weight
+\begin{equation}\label{box}
+ \frac{\lambda^n}{n!}
+ \exp\left[-\beta\left(\sum_{i<j}\phi(x_i-x_j)
+       +\sum_i\int_{\Lambda^c}\phi(x_i-z)h(z)\dd z\right)\right]
+       \prod_i\ind_\Lambda(x_i)\dd x_i ,
+\end{equation}
+normalized by summing and integrating over $n\ge0$. The exterior integral is bounded for each fixed box by finite range and local boundedness. Stability therefore bounds the normalization and every exponential moment of $n$ by convergent exponential series. The normalization is at least one. Formula \eqref{box} uses a deterministic one-body field only near this box's boundary. We need no assumption that this field comes from an exterior point configuration.
+
+Set $Y=N_\Lambda-\ind_\Lambda h\dd x$ and $V=\phi*Y$. By \eqref{null}, the cost of inserting one particle at $x\in\Lambda$ is exactly $V(x)$. Relabel one particle in \eqref{box} and cancel its multiplicity against $n!$. This gives the finite GNZ identity with rate $\lambda e^{-\beta V(x)}$. Applying it to $w_y(x)V(x)$, evaluated on the configuration \emph{including} the marked particle, gives
+\begin{equation}\label{identity}
+ \E\mathcal E_y(Y)=\int_\Lambda w_y(x)\E\left[
+   \lambda\big(V(x)+\phi(0)\big)e^{-\beta V(x)}
+                         -h(x)V(x)\right]\dd x .
+\end{equation}
+The self term $\phi(0)$ comes from evaluating the test after insertion. The rate itself uses the configuration before insertion. All terms are integrable by the finite-volume exponential moments since $|V|$ is bounded by a box-dependent constant times $1+n$.
+
+For $t\in\R$, $H\ge 0$, and $s=\phi(0)>0$, we claim
+\begin{equation}\label{scalar}
+ \lambda(t+s)e^{-\beta t}-Ht \le C(1+H)\log(2+H).
+\end{equation}
+On $t\ge-2s$ the first term is bounded above and the second is at most $2sH$. Otherwise put $u=-t>2s$. The left side is at most $u(H-\lambda e^{\beta u}/2)$. When this is positive, $H>0$ and $u<\beta^{-1}\log(2H/\lambda)$. This proves \eqref{scalar} with constants independent of $H$.
+
+Since $h(x)\le h(y)e^{q_1|x-y|}$, the weight bound gives
+\[
+ \int w_y(x)(1+h(x))\log(2+h(x))\dd x
+ \le C(1+h(y))\log(2+h(y)).
+\]
+Here $e^{-(\kappa-q_1)|x-y|}(1+|x-y|)$ is integrable. Combining \eqref{identity}, \eqref{scalar} and Lemma~\ref{energy} proves
+\begin{equation}\label{apriori}
+ \E\big[\|\chi_y Y\|_{-d}^2+|Y(\chi_y)|^2\big]
+ \le C_\chi(1+h(y))\log(2+h(y)).
+\end{equation}
+The constant is independent of $R$, $y$ and the measures in \eqref{profiles}. No high-temperature or small-activity condition has entered.
+
+\Step{Removing the logarithm}
+In fact, the right side of \eqref{apriori} can be replaced by $C_\chi(1+h(y))$. When $h(y)<1$ this follows already. Otherwise $h$ is everywhere positive. Write
+\[
+ z(x)=\beta^{-1}\log(\lambda/h(x)),\qquad
+ D(x)=\lambda e^{-\beta V(x)}.
+\]
+The monotone decrease of the exponential gives $(V-z)(D-h)\le0$. Hence
+\[
+ (V+s)D-hV\le (z+s)(D-h)+sh.
+\]
+Upon integration, the finite GNZ identity for the deterministic test $w_y(z+s)$ replaces $D(x)\dd x$ in expectation by $N_\Lambda(\dd x)$. Since $Y$ is supported in the box,
+\[
+ \E\mathcal E_y(Y)\le C h(y)+\E Y\big(w_y(z+s)\big).
+\]
+To estimate the second term let $v_{b,y}(x)=\int e^{b\theta\cdot(x-y)}\,\nu(\dd\theta)$. We have
+\[
+ Y\big(w_y(z+s)\big)
+ =\int_{\Sph}(L_{\theta,y}Y)\left((z+s)/v_{b,y}\right)\nu(\dd\theta).
+\]
+Every positive-order derivative of $\log h$ through order $d$ is bounded uniformly, since each derivative of $h$ of order $m$ has absolute value at most $q_1^m h$. Also $|\log h(x)|\le\log h(y)+q_1|x-y|$. The analogous derivative bounds for $v_{b,y}$ and the cap estimate show that the derivatives of its reciprocal decay exponentially. Therefore
+$\|(z+s)/v_{b,y}\|_{H^d}\le C(1+\log h(y))$.
+Duality, Cauchy--Schwarz and \eqref{four} yield
+\[
+ |Y(w_y(z+s))|\le
+ C(1+\log h(y))\mathcal E_y(Y)^{1/2}
+ \le \tfrac12\mathcal E_y(Y)+C'(1+h(y)).
+\]
+Absorbing this term and using Lemma~\ref{energy} gives
+\begin{equation}\label{sharp}
+ \E\big[\|\chi_y Y\|_{-d}^2+|Y(\chi_y)|^2\big]\le C_\chi(1+h(y)).
+\end{equation}
+
+\Head{Infinite volume and the Gibbs equations}
+Work first on the space of locally finite counting measures allowing multiplicities, with the vague topology. This is a Polish space. Choose a nonnegative smooth compactly supported function majorizing the indicator of a given closed ball. Equation \eqref{sharp} and the deterministic local bound on the integral of $h$ give a uniform second moment of the particle count in that ball. Applied to a countable exhaustion, Markov's inequality gives simultaneous local count bounds with arbitrarily high probability. These sets are relatively compact, since a uniform local bound permits only finitely many atoms in each compact set, with collisions allowed in a limit. The laws in \eqref{box} thus have a subsequence converging weakly to a law $\mu$ as $R\to\infty$.
+
+For each fixed test and centre, the deterministic centring in \eqref{sharp} agrees with $h\dd x$ on the test support eventually. The squared negative Sobolev norm of the localized difference is lower semicontinuous by duality against smooth compactly supported tests. The scalar square is continuous. Consequently
+\begin{equation}\label{limbound}
+ \E_\mu\left[\|\chi_y(N-h\dd x)\|_{-d}^2
+      +|(N-h\dd x)(\chi_y)|^2\right]\le C_\chi(1+h(y)).
+\end{equation}
+Every orthogonal symmetry preserving the list of measures preserves \eqref{box} and hence the limit.
+
+\Step{Conditional distributions}
+For a bounded Borel set $D$ and an exterior counting measure $\omega_{D^c}$, let $\gamma_D$ keep the exterior fixed and replace the points in $D$ with the normalized weights
+\begin{equation}\label{dlr}
+ \frac{\lambda^n}{n!}
+ \exp\left[-\beta\left(\sum_{i<j}\phi(x_i-x_j)
+       +\sum_i(\phi*\omega_{D^c})(x_i)\right)\right]
+       \prod_i\ind_D(x_i)\dd x_i .
+\end{equation}
+Local finiteness and \eqref{stable} ensure normalization for every exterior. Choose an increasing exhaustion by open balls $D_m$ whose boundaries are $\mu$-almost surely empty. This is possible since the expected counting measure is locally finite. When $D_m$ and its interaction neighbourhood lie inside $\Lambda$, the finite-volume law is invariant under $\gamma_{D_m}$. This follows by separating the points in \eqref{box} inside and outside $D_m$.
+
+For bounded continuous $f$ on the counting-measure space, $\gamma_{D_m} f$ is continuous at any configuration with no points on $\partial D_m$. Indeed the exterior restrictions then converge vaguely along a converging sequence. The counts in the compact interaction neighbourhood are uniformly bounded along it. Uniform continuity of $\phi$ and a finite net in $\overline D_m$ give uniform convergence of the exterior potentials there. The bound \eqref{stable} now dominates the integrals for $n$ particles by $\|f\|_\infty C^n/n!$ for a fixed $C$. This proves the asserted continuity for the normalized kernel. Taking the limit yields $\mu\gamma_{D_m}=\mu$ on bounded continuous tests and thus as probability measures. Since the kernel fixes the exterior, this identity gives the conditional law. Conditioning again inside $D_m$ gives \eqref{dlr} for any bounded Borel subset. In particular $\mu$ is simple.
+
+Applying the finite insertion identity conditionally in $D_m$ and exhausting space proves \eqref{gnz} by monotone convergence for every nonnegative measurable test. This argument avoids any need for uniform exponential moments of the insertion rates in the volume limit.
+
+Conversely, for a simple locally finite law satisfying \eqref{gnz}, disintegrate given the exterior of $D$ and use tests marked in $D$. Under the conditional law let $J_n$ integrate a function over all orderings of the inside points on the event that their count is $n$. In particular $J_0$ is the probability of the empty interior. Taking the mark as the first point and summing over the remaining orderings gives
+\[
+ J_{n+1}(\dd x,\dd\mathbf x)=\lambda\ind_D(x)\dd x
+   \exp\left[-\beta\left((\phi*\omega_{D^c})(x)+
+                  \sum_{i=1}^n\phi(x-x_i)\right)\right]J_n(\dd\mathbf x).
+\]
+The conditional identities can be taken simultaneously on countable generating rectangles for every $n$, hence as measures. Recursion and $\sum J_n(D^n)/n!=1$ recover exactly \eqref{dlr}. This also identifies the two convex sets for the extremality assertion below.
+
+\Head{Recovery of the profiles}
+For a single index $j$, Fubini and radial symmetry of $g$ give
+\[
+ \int g(x-r\theta)h_j(x)\dd x
+     =b_{q_j}\int_{\Sph}e^{q_j r u\cdot\theta}\,\sigma_j(\dd u).
+\]
+At the matching rate $p=q_j$, the kernel carrying $\sigma_j$ into the angular observation is
+\begin{equation}\label{cap}
+ K_t(u,\theta)=\left(\frac{t}{2\pi}\right)^{(d-1)/2}
+                    \exp\{t(u\cdot\theta-1)\},\qquad t=pr .
+\end{equation}
+It is an approximate identity for surface area. Outside any fixed cap about $u$ the integral tends to zero exponentially. Rotate $u$ to the north pole and parametrize a small cap by
+$\theta=(z,\sqrt{1-|z|^2})$. Its area element is
+$(1-|z|^2)^{-1/2}\dd z$. With $v=\sqrt t\,z$ the density in $v$ converges to the standard Gaussian density, dominated by a constant times that density since $\sqrt{1-s}\le1-s/2$. Thus the mass tends to one uniformly in $u$. Uniform continuity of any continuous angular test proves weak convergence to $\sigma_j$, including for atomic or singular measures. At the same observation rate, the later terms $h_i$, $i>j$, have total contribution bounded by
+$C r^{(d-1)/2}\sum_{i>j}e^{-(q_j-q_i)r}$.
+
+Let $M=N-h\dd x$. From \eqref{limbound} with $\chi=g$,
+\begin{equation}\label{errors}
+ \E_\mu\|\mathcal A_{p,r}(M)\|_{\rm TV}
+ \le C r^{(d-1)/2}e^{-(p-q_1/2)r},\qquad p\in\{q_1,\ldots,q_k\}.
+\end{equation}
+Here the norm is the total mass of the variation measure. We used $h(r\theta)\le e^{q_1 r}\sum_j\sigma_j(\Sph)$. The right side is summable over the positive integers. Hence the variation of the random error tends to zero almost surely, simultaneously at all specified rates. This proves \eqref{recover}. Only the error converges in variation in general.
+
+For fixed profile measures each event in \eqref{recover} depends only on the exterior of any given ball, since $g$ has compact support. Measurability follows by using a countable uniformly dense set of continuous angular tests together with a uniform bound on the variation norms. These bounds hold almost surely by the proof, and one may impose eventual boundedness for each sequence. At the first index where two lists differ the subtractions agree, so their full-probability events are disjoint. This proves mutual singularity.
+
+\Step{Growth and the zero profile}
+Let $p=q_{j_0}$ be the fastest rate with nonzero measure. Fix $s>0$ with $\operatorname{supp}g\subset B_s(0)$. Each particle contributes at most $\|g\|_\infty$ to $N(g_{r\theta})$ and only particles in $B_{r+s}(0)$ contribute. The positive limiting total mass in \eqref{recover} implies
+\[
+ N(B_{r+s}(0))\ge c r^{-(d-1)/2} e^{pr}
+\]
+eventually along integer $r$. In the other direction \eqref{limbound}, applied to a nonnegative smooth majorant of a unit cube, bounds its expected count at centre $y$ by $C(1+h(y))$. Covering the ball by cubes yields
+$\E N(B_r(0))\le C(1+r)^d e^{pr}$. Markov's inequality at $e^{(p+\epsilon)r}$ and Borel--Cantelli give the upper exponential rate for each rational $\epsilon>0$. Monotonicity extends the two estimates to all real radii, proving \eqref{growth}.
+
+For $h=0$ the same argument gives uniform second moments of unit-cube counts. Average translates of the limiting law over balls of radii tending to infinity. The bounds imply tightness again and pass to any weak limit using smooth majorants. Every translate obeys the same kernels \eqref{dlr}. The continuity argument of the preceding section gives the Gibbs property for the limit. The relative volume of the symmetric difference of a large ball and its translate tends to zero for each fixed translation, proving translation invariance. The estimate \eqref{errors} still holds, using the uniform moments directly.
+
+\Head{Extremal laws and the scope of coexistence}
+For completeness we give the tail argument that retains a prescribed profile when passing to extremal Gibbs states. Write $\mathcal F_m$ for the exterior sigma-field of $D_m$ and $\mathcal T=\bigcap_m\mathcal F_m$. Let $\mu_\omega$ be a regular conditional distribution given $\mathcal T$ under the law constructed above. Such conditional distributions exist for a random element of a standard Borel space. Choose a countable generating algebra $\mathcal C$ of configuration events.
+
+For each $A\in\mathcal C$ set $f_A=\limsup_m\gamma_{D_m}\ind_A$. This is a bounded tail function. Under $\mu$, reverse martingale convergence gives $f_A(\omega)=\mu_\omega(A)$ almost surely. Conditioning the identities for $\gamma_{D_m}$ on $\mathcal T$ gives $\mu_\omega\gamma_{D_m}=\mu_\omega$ simultaneously for every $m$, first on $\mathcal C$, then on all measurable sets. Thus almost every $\mu_\omega$ is Gibbs. The full-probability assertions in \eqref{recover} and \eqref{growth} when applicable pass to almost every such component.
+
+Since every $f_A$ is tail measurable, for almost every $\omega$ we have $f_A(\eta)=f_A(\omega)=\mu_\omega(A)$ for $\mu_\omega$-almost every $\eta$, simultaneously over $\mathcal C$. Reverse martingale convergence now under $\mu_\omega$ gives tail triviality. More directly, if this component were a nontrivial convex combination of two Gibbs laws, both would be absolutely continuous with respect to it. Under either law $\gamma_{D_m}\ind_A$ would converge almost surely to the same constant $\mu_\omega(A)$. Taking expectations shows that both laws agree with $\mu_\omega$ on $\mathcal C$. This proves extremality and completes Theorem~\ref{main}.
+
+\Step{A specific pair of witnesses}
+One may take $d=2$, $k=1$, $q_1=1$, $\lambda=\beta=1$.
+Then $b=3/4$, $\ell=1/3500$ and $\alpha=7/8$. The cap of half-angle $\pi/8$ gives $m_\alpha\ge 1/8$, so $L=64$ works since $8e^{-8}<1/100$. Use cutoff $65$ and take the two profile measures to be uniform probability and twice uniform probability. The limiting masses in \eqref{recover} are $1$ and $2$, respectively.
+
+If a scalar potential is required on all of $\R$, use the continuous function $t\mapsto\phi(t e_1)$. It has finite values and vanishes for $|t|>65$. The sigma-field generated by counts of bounded Borel sets agrees with the usual counting-measure sigma-field. Indeed, counts on relatively compact open sets are lower semicontinuous and those on bounded Borel sets follow by a monotone class argument. Conversely simple-function approximation recovers the integrals of all compactly supported continuous functions from these counts. For each configuration its points form a Lebesgue-null set. Thus insertion by set union gives the same right side of \eqref{gnz} as addition of a unit atom, including for nonnegative extended-valued tests. One can define the test arbitrarily on configurations with multiplicities throughout this argument.
+
+\Step{Interpretation}
+For a nonzero profile even the sum of \emph{squared} unit-cube occupancies in balls grows faster than any polynomial, by \eqref{growth} and Cauchy--Schwarz. The tempered configuration class in the classical theory of stable fluids therefore excludes these states (compare the restriction in Ruelle~\cite{ruelle}, Section 5). They are locally finite and obey the same uniform-activity specifications on every bounded region. No persistent external field, marks or extra interactions occur in those specifications. If a stronger version of the question imposes temperedness or requires distinct translation-invariant phases, the argument here gives no such pair.
+
+\begin{thebibliography}{1}
+\bibitem{ruelle}
+D.~Ruelle, \emph{Superstable interactions in classical statistical mechanics},
+Communications in Mathematical Physics \textbf{18} (1970), 127--159.
+\href{https://www.ihes.fr/~ruelle/PUBLICATIONS/\%5B28\%5D.pdf}{Author's copy}.
+\end{thebibliography}
+\end{document}
+
